@@ -20,12 +20,13 @@
         /* Styling for the central white card */
         .container {
             background-color: #ffffff;
-            padding: 50px;
+            padding: 40px;
             border-radius: 10px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
             text-align: center;
             width: 100%;
             max-width: 400px;
+            box-sizing: border-box; 
         }
 
         /* Heading styles */
@@ -38,8 +39,38 @@
         /* Paragraph styles */
         p {
             color: #666666;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             font-size: 16px;
+        }
+
+        /* Form and Input styles */
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #333333;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+            box-sizing: border-box; /* Keeps inputs perfectly aligned */
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        /* Highlight input border in blue when the user is typing */
+        .input-group input:focus {
+            outline: none;
+            border-color: #007bff;
         }
 
         /* Styling for the login button */
@@ -54,6 +85,7 @@
             cursor: pointer;
             transition: background-color 0.3s ease;
             width: 100%;
+            margin-top: 10px;
         }
 
         /* Hover effect for the login button */
@@ -66,8 +98,22 @@
 
     <div class="container">
         <h1>Welcome Back</h1>
-        <p>Please click the button below to log into your account.</p>
-        <button class="login-btn">Login</button>
+        <p>Please enter your details to log in.</p>
+        
+        <form action="#" method="POST">
+            
+            <div class="input-group">
+                <label for="username">Username or Email</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>
+        </form>
     </div>
 
 </body>
