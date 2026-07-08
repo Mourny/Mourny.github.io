@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Welcome</title>
     <style>
-        /* Reset basic margins and set the background */
         body {
             margin: 0;
             padding: 0;
@@ -17,7 +16,6 @@
             height: 100vh;
         }
 
-        /* Styling for the central white card */
         .container {
             background-color: #ffffff;
             padding: 40px;
@@ -29,21 +27,18 @@
             box-sizing: border-box; 
         }
 
-        /* Heading styles */
         h1 {
             color: #333333;
             margin-bottom: 10px;
             font-size: 28px;
         }
 
-        /* Paragraph styles */
         p {
             color: #666666;
             margin-bottom: 25px;
             font-size: 16px;
         }
 
-        /* Form and Input styles */
         .input-group {
             text-align: left;
             margin-bottom: 20px;
@@ -62,18 +57,16 @@
             padding: 12px;
             border: 1px solid #cccccc;
             border-radius: 5px;
-            box-sizing: border-box; /* Keeps inputs perfectly aligned */
+            box-sizing: border-box;
             font-size: 16px;
             transition: border-color 0.3s ease;
         }
 
-        /* Highlight input border in blue when the user is typing */
         .input-group input:focus {
             outline: none;
             border-color: #007bff;
         }
 
-        /* Styling for the login button */
         .login-btn {
             background-color: #007bff;
             color: #ffffff;
@@ -88,9 +81,16 @@
             margin-top: 10px;
         }
 
-        /* Hover effect for the login button */
         .login-btn:hover {
             background-color: #0056b3;
+        }
+
+        /* Styling for the new message text */
+        #login-message {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 14px;
+            display: none; /* Hidden by default */
         }
     </style>
 </head>
@@ -100,7 +100,7 @@
         <h1>Welcome Back</h1>
         <p>Please enter your details to log in.</p>
         
-        <form action="#" method="POST">
+        <form id="loginForm">
             
             <div class="input-group">
                 <label for="username">Username or Email</label>
@@ -110,12 +110,51 @@
             <div class="input-group">
                 <label for="password">Password</label>
                 <input type="password" id="password" name="password" placeholder="Enter your password" required>
-                <!-- secret password is "IlikeSushi12321!@"</p> -->
             </div>
 
             <button type="submit" class="login-btn">Login</button>
+            
+            <div id="login-message"></div>
         </form>
     </div>
+
+    <script>
+        // 1. Grab the form and the message display area from the HTML
+        const loginForm = document.getElementById('loginForm');
+        const messageDisplay = document.getElementById('login-message');
+
+        // 2. Listen for the user clicking the "Login" submit button
+        loginForm.addEventListener('submit', function(event) {
+            
+            // Prevent the page from refreshing (which is the default form behavior)
+            event.preventDefault();
+
+            // 3. Grab the actual text the user typed into the fields
+            const enteredUsername = document.getElementById('username').value;
+            const enteredPassword = document.getElementById('password').value;
+
+            // 4. Simulate checking a database for correct credentials
+            if (enteredUsername === 'admin' && enteredPassword === 'ilikesushi') {
+                
+                // Show success message
+                messageDisplay.style.display = 'block';
+                messageDisplay.style.color = 'green';
+                messageDisplay.innerText = 'Login successful! Redirecting...';
+                
+                // Simulate redirecting to a new page after 1.5 seconds
+                setTimeout(() => {
+                    alert('You would now be redirected to your dashboard.');
+                    // In real life, this would be: window.location.href = "dashboard.html";
+                }, 1500);
+
+            } else {
+                // Show error message
+                messageDisplay.style.display = 'block';
+                messageDisplay.style.color = 'red';
+                messageDisplay.innerText = 'Incorrect username or password. Please try again.';
+            }
+        });
+    </script>
 
 </body>
 </html>
